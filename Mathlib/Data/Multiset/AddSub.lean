@@ -279,35 +279,42 @@ protected def sub (s t : Multiset α) : Multiset α :=
   (Quotient.liftOn₂ s t fun l₁ l₂ => (l₁.diff l₂ : Multiset α)) fun _v₁ _v₂ _w₁ _w₂ p₁ p₂ =>
     Quot.sound <| p₁.diff p₂
 
+end
+
+unfolding_abstract Multiset.sub in
 instance : Sub (Multiset α) := ⟨.sub⟩
 
+unfolding_abstract Multiset.sub in
 @[simp]
 lemma coe_sub (s t : List α) : (s - t : Multiset α) = s.diff t :=
   rfl
 
+unfolding_abstract Multiset.sub in
 /-- This is a special case of `tsub_zero`, which should be used instead of this.
 This is needed to prove `OrderedSub (Multiset α)`. -/
 @[simp high]
 protected lemma sub_zero (s : Multiset α) : s - 0 = s :=
   Quot.inductionOn s fun _l => rfl
 
+unfolding_abstract Multiset.sub in
 @[simp]
 lemma sub_cons (a : α) (s t : Multiset α) : s - a ::ₘ t = s.erase a - t :=
   Quotient.inductionOn₂ s t fun _l₁ _l₂ => congr_arg _ <| diff_cons _ _ _
 
+unfolding_abstract Multiset.sub in
 protected lemma zero_sub (t : Multiset α) : 0 - t = 0 :=
   Multiset.induction_on t rfl fun a s ih => by simp [ih]
 
+unfolding_abstract Multiset.sub in
 @[simp]
 lemma countP_sub {s t : Multiset α} :
     t ≤ s → ∀ (p : α → Prop) [DecidablePred p], countP p (s - t) = countP p s - countP p t :=
   Quotient.inductionOn₂ s t fun _l₁ _l₂ hl _ _ ↦ List.countP_diff hl _
 
+unfolding_abstract Multiset.sub in
 @[simp]
 lemma count_sub (a : α) (s t : Multiset α) : count a (s - t) = count a s - count a t :=
   Quotient.inductionOn₂ s t <| by simp [List.count_diff]
-
-end
 
 /-- This is a special case of `tsub_le_iff_right`, which should be used instead of this.
 This is needed to prove `OrderedSub (Multiset α)`. -/
