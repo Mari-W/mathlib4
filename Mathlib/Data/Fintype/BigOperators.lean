@@ -101,6 +101,7 @@ section
 
 variable {M : Type*} [Fintype α] [CommMonoid M]
 
+unseal Finset.univ in
 @[to_additive (attr := simp)]
 theorem Fintype.prod_option (f : Option α → M) : ∏ i, f i = f none * ∏ i, f (some i) :=
   Finset.prod_insertNone f univ
@@ -132,15 +133,18 @@ as the indexing type doesn't matter in practice. The more general forward direct
 lemma card_piFinset_const {α : Type*} (s : Finset α) (n : ℕ) :
     #(piFinset fun _ : Fin n ↦ s) = #s ^ n := by simp
 
+unseal Finset.univ in
 @[simp] lemma card_pi [∀ i, Fintype (α i)] : card (∀ i, α i) = ∏ i, card (α i) :=
   card_piFinset _
 
+unseal Finset.univ in
 /-- This lemma is specifically designed to be used backwards, whence the specialisation to `Fin n`
 as the indexing type doesn't matter in practice. The more general forward direction lemma here is
 `Fintype.card_pi`. -/
 lemma card_pi_const (α : Type*) [Fintype α] (n : ℕ) : card (Fin n → α) = card α ^ n :=
   card_piFinset_const _ _
 
+unseal Finset.univ in
 /-- Product over a sigma type equals the repeated product.
 
 This is a version of `Finset.prod_sigma` specialized to the case
@@ -160,6 +164,7 @@ theorem prod_sigma' {ι} {α : ι → Type*} {M : Type*} [Fintype ι] [∀ i, Fi
     (f : (i : ι) → α i → M) : ∏ x : Sigma α, f x.1 x.2 = ∏ x, ∏ y, f x y :=
   prod_sigma ..
 
+unseal Finset.univ in
 @[simp] nonrec lemma card_sigma {ι} {α : ι → Type*} [Fintype ι] [∀ i, Fintype (α i)] :
     card (Sigma α) = ∑ i, card (α i) := card_sigma _ _
 
@@ -259,16 +264,19 @@ section
 
 variable {α₁ : Type*} {α₂ : Type*} {M : Type*} [Fintype α₁] [Fintype α₂] [CommMonoid M]
 
+unseal Finset.univ in
 @[to_additive]
 theorem Fintype.prod_sumElim (f : α₁ → M) (g : α₂ → M) :
     ∏ x, Sum.elim f g x = (∏ a₁, f a₁) * ∏ a₂, g a₂ :=
   prod_disjSum _ _ _
 
+unseal Finset.univ in
 @[to_additive (attr := simp)]
 theorem Fintype.prod_sum_type (f : α₁ ⊕ α₂ → M) :
     ∏ x, f x = (∏ a₁, f (Sum.inl a₁)) * ∏ a₂, f (Sum.inr a₂) :=
   prod_disjSum _ _ _
 
+unseal Finset.univ in
 /-- The product over a product type equals the product of the fiberwise products. For rewriting
 in the reverse direction, use `Fintype.prod_prod_type'`. -/
 @[to_additive Fintype.sum_prod_type /-- The sum over a product type equals the sum of fiberwise
@@ -277,6 +285,7 @@ theorem Fintype.prod_prod_type [CommMonoid γ] (f : α₁ × α₂ → γ) :
     ∏ x, f x = ∏ x, ∏ y, f (x, y) :=
   Finset.prod_product ..
 
+unseal Finset.univ in
 /-- The product over a product type equals the product of the fiberwise products. For rewriting
 in the reverse direction, use `Fintype.prod_prod_type`. -/
 @[to_additive Fintype.sum_prod_type' /-- The sum over a product type equals the sum of fiberwise
@@ -285,11 +294,13 @@ theorem Fintype.prod_prod_type' [CommMonoid γ] (f : α₁ → α₂ → γ) :
     ∏ x : α₁ × α₂, f x.1 x.2 = ∏ x, ∏ y, f x y :=
   Finset.prod_product' ..
 
+unseal Finset.univ in
 @[to_additive Fintype.sum_prod_type_right]
 theorem Fintype.prod_prod_type_right [CommMonoid γ] (f : α₁ × α₂ → γ) :
     ∏ x, f x = ∏ y, ∏ x, f (x, y) :=
   Finset.prod_product_right ..
 
+unseal Finset.univ in
 /-- An uncurried version of `Finset.prod_prod_type_right`. -/
 @[to_additive Fintype.sum_prod_type_right'
 /-- An uncurried version of `Finset.sum_prod_type_right` -/]

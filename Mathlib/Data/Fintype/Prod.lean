@@ -44,6 +44,7 @@ instance instFintypeProd (α β : Type*) [Fintype α] [Fintype β] : Fintype (α
 namespace Finset
 variable [Fintype α] [Fintype β] {s : Finset α} {t : Finset β}
 
+unseal Finset.univ in
 @[simp] lemma univ_product_univ : univ ×ˢ univ = (univ : Finset (α × β)) := rfl
 
 @[simp] lemma product_eq_univ [Nonempty α] [Nonempty β] : s ×ˢ t = univ ↔ s = univ ∧ t = univ := by
@@ -51,6 +52,7 @@ variable [Fintype α] [Fintype β] {s : Finset α} {t : Finset β}
 
 end Finset
 
+unseal Finset.univ in
 @[simp]
 theorem Fintype.card_prod (α β : Type*) [Fintype α] [Fintype β] :
     Fintype.card (α × β) = Fintype.card α * Fintype.card β :=

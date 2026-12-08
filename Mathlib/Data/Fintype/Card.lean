@@ -39,6 +39,7 @@ namespace Fintype
 def card (α) [Fintype α] : ℕ :=
   (@univ α _).card
 
+unseal Finset.univ in
 theorem subtype_card {p : α → Prop} (s : Finset α) (H : ∀ x : α, x ∈ s ↔ p x) :
     @card { x // p x } (Fintype.subtype s H) = #s :=
   Multiset.card_pmap _ _ _
@@ -60,6 +61,7 @@ end Fintype
 
 namespace Fintype
 
+unseal Finset.univ in
 theorem ofEquiv_card [Fintype α] (f : α ≃ β) : @card β (ofEquiv α f) = card α :=
   Multiset.card_map _ _
 
@@ -70,6 +72,7 @@ theorem card_congr {α β} [Fintype α] [Fintype β] (f : α ≃ β) : card α =
 theorem card_congr' {α β} [Fintype α] [Fintype β] (h : α = β) : card α = card β :=
   card_congr (by rw [h])
 
+unseal Finset.univ in
 /-- Note: this lemma is specifically about `Fintype.ofSubsingleton`. For a statement about
 arbitrary `Fintype` instances, use either `Fintype.card_le_one_iff_subsingleton` or
 `Fintype.card_unique`. -/
@@ -80,6 +83,7 @@ theorem card_ofSubsingleton (a : α) [Subsingleton α] : @Fintype.card _ (ofSubs
 theorem card_unique [Unique α] [h : Fintype α] : Fintype.card α = 1 :=
   Subsingleton.elim (ofSubsingleton default) h ▸ card_ofSubsingleton _
 
+unseal Finset.univ in
 /-- Note: this lemma is specifically about `Fintype.ofIsEmpty`. For a statement about
 arbitrary `Fintype` instances, use `Fintype.card_eq_zero`. -/
 theorem card_ofIsEmpty [IsEmpty α] : @Fintype.card α Fintype.ofIsEmpty = 0 :=
@@ -164,19 +168,24 @@ theorem Fintype.card_subtype_eq' (y : α) [Fintype { x // y = x }] :
     Fintype.card { x // y = x } = 1 :=
   Fintype.card_unique
 
+unseal Finset.univ in
 theorem Fintype.card_empty : Fintype.card Empty = 0 :=
   rfl
 
+unseal Finset.univ in
 theorem Fintype.card_pempty : Fintype.card PEmpty = 0 :=
   rfl
 
+unseal Finset.univ in
 theorem Fintype.card_unit : Fintype.card Unit = 1 :=
   rfl
 
+unseal Finset.univ in
 @[simp]
 theorem Fintype.card_punit : Fintype.card PUnit = 1 :=
   rfl
 
+unseal Finset.univ in
 @[simp]
 theorem Fintype.card_bool : Fintype.card Bool = 2 :=
   rfl
@@ -370,6 +379,7 @@ lemma Finset.exists_superset_card_eq [Fintype α] {n : ℕ} {s : Finset α} (hsn
     (hnα : n ≤ Fintype.card α) :
     ∃ t, s ⊆ t ∧ #t = n := by simpa using exists_subsuperset_card_eq s.subset_univ hsn hnα
 
+unseal Finset.univ in
 @[simp]
 theorem Fintype.card_prop : Fintype.card Prop = 2 :=
   rfl
@@ -492,6 +502,7 @@ theorem Fintype.induction_subsingleton_or_nontrivial {P : ∀ (α) [Fintype α],
 
 section Fin
 
+unseal Finset.univ in
 @[simp]
 theorem Fintype.card_fin (n : ℕ) : Fintype.card (Fin n) = n :=
   List.length_finRange

@@ -134,6 +134,7 @@ instance Pi.instFintype {α : Type*} {β : α → Type*} [DecidableEq α] [Finty
     [∀ a, Fintype (β a)] : Fintype (∀ a, β a) :=
   ⟨Fintype.piFinset fun _ => univ, by simp⟩
 
+unseal Finset.univ in
 @[simp]
 theorem Fintype.piFinset_univ {α : Type*} {β : α → Type*} [DecidableEq α] [Fintype α]
     [∀ a, Fintype (β a)] :

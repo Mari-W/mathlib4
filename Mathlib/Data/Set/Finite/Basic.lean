@@ -698,6 +698,7 @@ theorem univ_finite_iff_nonempty_fintype : (univ : Set α).Finite ↔ Nonempty (
   ⟨fun h => ⟨fintypeOfFiniteUniv h⟩, fun ⟨_i⟩ => finite_univ⟩
 
 -- `simp`-normal form is `Set.toFinset_singleton`.
+unseal Finset.univ in
 theorem Finite.toFinset_singleton {a : α} (ha : ({a} : Set α).Finite := finite_singleton _) :
     ha.toFinset = {a} :=
   Set.toFinite_toFinset _
@@ -773,6 +774,7 @@ end
 
 /-! ### Cardinality -/
 
+unseal Finset.univ in
 theorem card_empty : Fintype.card (∅ : Set α) = 0 :=
   rfl
 
@@ -798,6 +800,7 @@ theorem card_image_of_injective (s : Set α) [Fintype s] {f : α → β} [Fintyp
     (H : Function.Injective f) : Fintype.card (f '' s) = Fintype.card s :=
   card_image_of_inj_on fun _ _ _ _ h => H h
 
+unseal Finset.univ in
 @[simp]
 theorem card_singleton (a : α) : Fintype.card ({a} : Set α) = 1 :=
   rfl

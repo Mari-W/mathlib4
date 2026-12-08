@@ -242,6 +242,7 @@ theorem sum_pow_mul_eq_add_pow (a b : R) (s : Finset ι) :
   refine Finset.sum_congr rfl fun t ht => ?_
   rw [prod_const, prod_const, ← card_sdiff_of_subset (mem_powerset.1 ht)]
 
+unseal Finset.univ in
 /-- Summing `a^#s * b^(n-#s)` over all finite subsets `s` of a fintype of cardinality `n`
 gives `(a + b)^n`. The "good" proof involves expanding along all coordinates using the fact that
 `x^n` is multilinear, but multilinear maps are only available now over rings, so we give instead
@@ -304,6 +305,7 @@ lemma sum_pow (f : ι → R) (n : ℕ) : (∑ a, f a) ^ n = ∑ p : Fin n → ι
 
 variable [DecidableEq ι]
 
+unseal Finset.univ in
 /-- A product of sums can be written as a sum of products. -/
 lemma prod_sum {κ : ι → Type*} [∀ i, Fintype (κ i)] (f : ∀ i, κ i → R) :
     ∏ i, ∑ j, f i j = ∑ x : ∀ i, κ i, ∏ i, f i (x i) := Finset.prod_univ_sum _ _

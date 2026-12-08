@@ -1280,6 +1280,7 @@ instance instFintypeOne [One α] : Fintype (1 : Set α) := Set.fintypeSingleton 
 
 variable [One α]
 
+unseal Finset.univ in
 @[to_additive (attr := simp)]
 theorem toFinset_one : (1 : Set α).toFinset = 1 :=
   rfl

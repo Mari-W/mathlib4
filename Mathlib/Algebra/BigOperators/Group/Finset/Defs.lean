@@ -558,6 +558,7 @@ theorem prod_hom_rel [CommMonoid N] {r : M → N → Prop} {f : ι → M} {g : �
 
 variable (f s)
 
+unseal Finset.univ in
 @[to_additive]
 theorem prod_coe_sort_eq_attach (f : s → M) : ∏ i : s, f i = ∏ i ∈ s.attach, f i :=
   rfl
@@ -752,6 +753,7 @@ end Fintype
 namespace Finset
 variable [CommMonoid M]
 
+unseal Finset.univ in
 @[to_additive (attr := simp)]
 lemma prod_attach_univ [Fintype ι] (f : {i // i ∈ @univ ι _} → M) :
     ∏ i ∈ univ.attach, f i = ∏ i, f ⟨i, mem_univ _⟩ :=

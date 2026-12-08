@@ -53,12 +53,14 @@ end right
 
 variable [Fintype α] [Fintype β]
 
+unseal Finset.univ in
 @[simp] lemma univ_disjSum_univ : univ.disjSum univ = (univ : Finset (α ⊕ β)) := rfl
 @[simp] lemma toLeft_univ : (univ : Finset (α ⊕ β)).toLeft = univ := by ext; simp
 @[simp] lemma toRight_univ : (univ : Finset (α ⊕ β)).toRight = univ := by ext; simp
 
 end Finset
 
+unseal Finset.univ in
 @[simp]
 theorem Fintype.card_sum [Fintype α] [Fintype β] :
     Fintype.card (α ⊕ β) = Fintype.card α + Fintype.card β :=
@@ -142,6 +144,7 @@ theorem Fintype.card_subtype_or_disjoint (p q : α → Prop) (h : Disjoint p q) 
     convert Fintype.card_congr (subtypeOrEquiv p q h)
     simp
 
+unseal Finset.univ in
 theorem Fintype.card_subtype_eq_or_eq_of_ne {α : Type*} [Fintype α] [DecidableEq α] {a b : α}
     (h : a ≠ b) : Fintype.card { c : α // c = a ∨ c = b } = 2 :=
   Fintype.card_subtype_or_disjoint _ _ fun _ ha hb _ hc ↦ ha _ hc ▸ hb _ hc ▸ h <| rfl

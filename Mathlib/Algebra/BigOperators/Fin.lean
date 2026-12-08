@@ -56,6 +56,7 @@ theorem prod_ofFn (f : Fin n → M) : (List.ofFn f).prod = ∏ i, f i := by
 theorem prod_univ_def (f : Fin n → M) : ∏ i, f i = ((List.finRange n).map f).prod := by
   rw [← List.ofFn_eq_map, prod_ofFn]
 
+unseal Finset.univ in
 /-- A product of a function `f : Fin 0 → M` is `1` because `Fin 0` is empty -/
 @[to_additive /-- A sum of a function `f : Fin 0 → M` is `0` because `Fin 0` is empty -/]
 theorem prod_univ_zero (f : Fin 0 → M) : ∏ i, f i = 1 :=
@@ -615,6 +616,7 @@ theorem finFunctionFinEquiv_single {m n : ℕ} [NeZero m] (i : Fin n) (j : Fin m
   rw [Pi.single_eq_of_ne hx, Fin.val_zero, zero_mul]
 
 set_option backward.isDefEq.respectTransparency false in
+unseal Finset.univ in
 /-- Equivalence between `∀ i : Fin m, Fin (n i)` and `Fin (∏ i : Fin m, n i)`. -/
 def finPiFinEquiv {m : ℕ} {n : Fin m → ℕ} : (∀ i : Fin m, Fin (n i)) ≃ Fin (∏ i : Fin m, n i) :=
   Equiv.ofRightInverseOfCardLE (le_of_eq <| by simp_rw [Fintype.card_pi, Fintype.card_fin])

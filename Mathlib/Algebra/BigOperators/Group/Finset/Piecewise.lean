@@ -24,6 +24,7 @@ section CommMonoid
 
 variable [CommMonoid M]
 
+unseal Finset.univ in
 @[to_additive]
 theorem prod_apply_dite {p : ι → Prop} [DecidablePred p]
     [DecidablePred fun x => ¬p x] (f : ∀ x : ι, p x → γ) (g : ∀ x : ι, ¬p x → γ) (h : γ → M) :
@@ -45,6 +46,7 @@ theorem prod_apply_dite {p : ι → Prop} [DecidablePred p]
         (prod_congr rfl fun x _hx =>
           congr(h $(dite_eq_right <| by simpa using (mem_filter.mp x.2).2)))
 
+unseal Finset.univ in
 @[to_additive]
 theorem prod_apply_ite {s : Finset ι} {p : ι → Prop} [DecidablePred p] (f g : ι → γ)
     (h : γ → M) :
@@ -71,6 +73,7 @@ lemma prod_dite_of_false {p : ι → Prop} [DecidablePred p] (h : ∀ i ∈ s, �
     ∏ i ∈ s, (if hi : p i then f i hi else g i hi) = ∏ i : s, g i.1 (h _ i.2) := by
   refine prod_bij' (fun x hx => ⟨x, hx⟩) (fun x _ ↦ x) ?_ ?_ ?_ ?_ ?_ <;> aesop
 
+unseal Finset.univ in
 @[to_additive]
 lemma prod_ite_of_false {p : ι → Prop} [DecidablePred p] (h : ∀ x ∈ s, ¬p x) (f g : ι → M) :
     ∏ x ∈ s, (if p x then f x else g x) = ∏ x ∈ s, g x :=
@@ -82,6 +85,7 @@ lemma prod_dite_of_true {p : ι → Prop} [DecidablePred p] (h : ∀ i ∈ s, p 
     ∏ i ∈ s, (if hi : p i then f i hi else g i hi) = ∏ i : s, f i.1 (h _ i.2) := by
   refine prod_bij' (fun x hx => ⟨x, hx⟩) (fun x _ ↦ x) ?_ ?_ ?_ ?_ ?_ <;> grind
 
+unseal Finset.univ in
 @[to_additive]
 lemma prod_ite_of_true {p : ι → Prop} [DecidablePred p] (h : ∀ x ∈ s, p x) (f g : ι → M) :
     ∏ x ∈ s, (if p x then f x else g x) = ∏ x ∈ s, f x :=

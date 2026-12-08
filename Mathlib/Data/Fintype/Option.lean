@@ -46,9 +46,11 @@ theorem Option.finite_iff {α : Type*} : Finite (Option α) ↔ Finite α where
 theorem Option.infinite_iff {α : Type*} : Infinite (Option α) ↔ Infinite α := by
   simp [← not_finite_iff_infinite]
 
+unseal Finset.univ in
 theorem univ_option (α : Type*) [Fintype α] : (univ : Finset (Option α)) = insertNone univ :=
   rfl
 
+unseal Finset.univ in
 @[simp]
 theorem Fintype.card_option {α : Type*} [Fintype α] :
     Fintype.card (Option α) = Fintype.card α + 1 :=

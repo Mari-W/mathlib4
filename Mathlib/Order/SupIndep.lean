@@ -141,11 +141,13 @@ theorem supIndep_pair [DecidableEq ι] {i j : ι} (hij : i ≠ j) :
   rw [pair_comm]
   simp [hij.symm, disjoint_comm]
 
+unseal Finset.univ in
 theorem supIndep_univ_bool (f : Bool → α) :
     (Finset.univ : Finset Bool).SupIndep f ↔ Disjoint (f false) (f true) :=
   haveI : true ≠ false := by simp only [Ne, not_false_iff, reduceCtorEq]
   (supIndep_pair this).trans disjoint_comm
 
+unseal Finset.univ in
 @[simp]
 theorem supIndep_univ_fin_two (f : Fin 2 → α) :
     (Finset.univ : Finset (Fin 2)).SupIndep f ↔ Disjoint (f 0) (f 1) :=
@@ -460,6 +462,7 @@ theorem iSupIndep_pair {i j : ι} (hij : i ≠ j) (huniv : ∀ k, k = i ∨ k = 
     · refine h.symm.mono_right (iSup_le fun j => iSup_le fun hj => Eq.le ?_)
       rw [(huniv j).resolve_right hj]
 
+unseal Finset.univ in
 @[simp]
 lemma iSup_fin_three {α : Type*} [CompleteLattice α] {f : Fin 3 → α} :
     ⨆ i, f i = f 0 ⊔ f 1 ⊔ f 2 := by

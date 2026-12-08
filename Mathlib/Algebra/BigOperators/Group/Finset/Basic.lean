@@ -457,6 +457,7 @@ theorem prod_subtype_map_embedding {p : ι → Prop} {s : Finset { x // p x }} {
 
 variable (f s)
 
+unseal Finset.univ in
 @[to_additive]
 theorem prod_coe_sort : ∏ i : s, f i = ∏ i ∈ s, f i := prod_attach _ _
 

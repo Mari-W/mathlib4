@@ -35,11 +35,14 @@ open Finset
 instance Fin.fintype (n : ℕ) : Fintype (Fin n) :=
   ⟨⟨List.finRange n, List.nodup_finRange n⟩, List.mem_finRange⟩
 
+unseal Finset.univ in
 theorem Fin.univ_def (n : ℕ) : (univ : Finset (Fin n)) = ⟨List.finRange n, List.nodup_finRange n⟩ :=
   rfl
 
+unseal Finset.univ in
 theorem Finset.univ_fin2 : (univ : Finset (Fin 2)) = {0, 1} := rfl
 
+unseal Finset.univ in
 theorem Finset.val_univ_fin (n : ℕ) : (Finset.univ : Finset (Fin n)).val = List.finRange n := rfl
 
 /-- See also `nonempty_encodable`, `nonempty_denumerable`. -/
@@ -124,24 +127,29 @@ since that relies on a subsingleton elimination for `Unique`. -/
 instance Fintype.subtypeEq' (y : α) : Fintype { x // y = x } :=
   Fintype.subtype {y} (by simp [eq_comm])
 
+unseal Finset.univ in
 theorem Fintype.univ_empty : @univ Empty _ = ∅ :=
   rfl
 
+unseal Finset.univ in
 theorem Fintype.univ_pempty : @univ PEmpty _ = ∅ :=
   rfl
 
 instance Unit.fintype : Fintype Unit :=
   Fintype.ofSubsingleton ()
 
+unseal Finset.univ in
 theorem Fintype.univ_unit : @univ Unit _ = {()} :=
   rfl
 
 instance PUnit.fintype : Fintype PUnit :=
   Fintype.ofSubsingleton PUnit.unit
 
+unseal Finset.univ in
 theorem Fintype.univ_punit : @univ PUnit _ = {PUnit.unit} :=
   rfl
 
+unseal Finset.univ in
 @[simp]
 theorem Fintype.univ_bool : @univ Bool _ = {true, false} :=
   rfl

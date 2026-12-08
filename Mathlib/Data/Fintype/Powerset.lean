@@ -22,6 +22,7 @@ open Finset
 instance Finset.fintype [Fintype α] : Fintype (Finset α) :=
   ⟨univ.powerset, fun _ => Finset.mem_powerset.2 (Finset.subset_univ _)⟩
 
+unseal Finset.univ in
 @[simp]
 theorem Fintype.card_finset [Fintype α] : Fintype.card (Finset α) = 2 ^ Fintype.card α :=
   Finset.card_powerset Finset.univ
@@ -64,6 +65,7 @@ instance Set.instFinite [Finite α] : Finite (Set α) := by
   cases nonempty_fintype α
   infer_instance
 
+unseal Finset.univ in
 @[simp]
 theorem Fintype.card_set [Fintype α] : Fintype.card (Set α) = 2 ^ Fintype.card α :=
   (Finset.card_map _).trans (Finset.card_powerset _)
