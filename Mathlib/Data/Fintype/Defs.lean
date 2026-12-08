@@ -89,7 +89,7 @@ variable [Fintype α] {s : Finset α}
 
 /-- `univ` is the universal finite set of type `Finset α` implied from
   the assumption `Fintype α`. -/
-def univ : Finset α :=
+@[irreducible] def univ : Finset α :=
   @Fintype.elems α _
 
 @[simp, grind ←]
