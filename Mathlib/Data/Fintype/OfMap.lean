@@ -6,6 +6,7 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Data.Finset.Image
+import all Mathlib.Data.Fintype.Defs
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -84,7 +85,7 @@ def ofSubsingleton (a : α) [Subsingleton α] : Fintype α :=
 -- In principle, this could be a `simp` theorem but it applies to any occurrence of `univ` and
 -- required unification of the (possibly very complex) `Fintype` instances.
 theorem univ_ofSubsingleton (a : α) [Subsingleton α] : @univ _ (ofSubsingleton a) = {a} :=
-  rfl
+  id rfl
 
 /-- An empty type is a fintype. Not registered as an instance, to make sure that there aren't two
 conflicting `Fintype ι` instances around when casing over whether a fintype `ι` is empty or not. -/
@@ -95,7 +96,7 @@ def ofIsEmpty [IsEmpty α] : Fintype α :=
 /-- Note: this lemma is specifically about `Fintype.ofIsEmpty`. For a statement about
 arbitrary `Fintype` instances, use `Finset.univ_eq_empty`. -/
 theorem univ_ofIsEmpty [IsEmpty α] : @univ α Fintype.ofIsEmpty = ∅ :=
-  rfl
+  id rfl
 
 instance : Fintype Empty := Fintype.ofIsEmpty
 instance : Fintype PEmpty := Fintype.ofIsEmpty
