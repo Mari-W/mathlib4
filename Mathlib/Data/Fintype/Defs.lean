@@ -92,6 +92,7 @@ variable [Fintype α] {s : Finset α}
 @[irreducible] def univ : Finset α :=
   @Fintype.elems α _
 
+unseal univ in
 @[simp, grind ←]
 theorem mem_univ (x : α) : x ∈ (univ : Finset α) :=
   Fintype.complete x
