@@ -160,7 +160,7 @@ elab_rules : tactic
       if let some loc := loc then
         for fvar in holes.values do
           let some expr ← fvar.getValue? | continue
-          let rewrite (loc : Option FVarId) :=
+          let rewrite' (loc : Option FVarId) :=
             -- TODO: this kabstract rewriting could possibly be made into a reusable API
             liftMetaTactic fun goal ↦ do
               let tgt ← loc.elim goal.getType (·.getType)
@@ -173,7 +173,7 @@ elab_rules : tactic
                   return [← goal.replaceTargetDefEq tgt]
               else
                 return [goal]
-          withRef loc <| withLocation (expandLocation loc) (rewrite ∘ some) (rewrite none)
+          withRef loc <| withLocation (expandLocation loc) (rewrite' ∘ some) (rewrite' none)
             (fun goal ↦ throwTacticEx `setm goal "Rewriting failed")
       let unassignedMVars ← (newMVars ++ newPatMVars).filterM (notM ·.isAssigned)
       logUnassignedAndAbort unassignedMVars

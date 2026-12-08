@@ -28,7 +28,7 @@ Rewrites `e` via some `eq`, producing a proof `e = e'` for some `e'`.
 Rewrites with a fresh metavariable as the ambient goal.
 Fails if the rewrite produces any subgoals.
 -/
-def rewrite (e eq : Expr) : MetaM Expr := do
+def «rewrite» (e eq : Expr) : MetaM Expr := do
   let ⟨_, eq', []⟩ ← (← mkFreshExprMVar none).mvarId!.rewrite e eq
     | throwError "Expr.rewrite may not produce subgoals."
   return eq'
