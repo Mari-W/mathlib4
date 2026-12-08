@@ -32,6 +32,7 @@ namespace DerivedCategory
 noncomputable def homologyFunctor (n : ℤ) : DerivedCategory C ⥤ C :=
   HomologicalComplexUpToQuasiIso.homologyFunctor C (ComplexShape.up ℤ) n
 
+unseal DerivedCategory.Q in
 /-- The homology functor on the derived category is induced by the homology
 functor on the category of cochain complexes. -/
 noncomputable def homologyFunctorFactors (n : ℤ) : Q ⋙ homologyFunctor C n ≅
@@ -52,6 +53,7 @@ noncomputable def homologyFunctorFactorsh (n : ℤ) : Qh ⋙ homologyFunctor C n
     HomotopyCategory.homologyFunctor _ _ n :=
   HomologicalComplexUpToQuasiIso.homologyFunctorFactorsh C (ComplexShape.up ℤ) n
 
+unseal DerivedCategory.Q in
 @[reassoc]
 lemma homologyFunctorFactorsh_hom_app_quotient_obj (K : CochainComplex C ℤ) (n : ℤ) :
     (homologyFunctorFactorsh C n).hom.app ((HomotopyCategory.quotient _ _).obj K) =
@@ -60,6 +62,7 @@ lemma homologyFunctorFactorsh_hom_app_quotient_obj (K : CochainComplex C ℤ) (n
         (HomotopyCategory.homologyFunctorFactors C (.up ℤ) n).inv.app _ :=
   HomologicalComplexUpToQuasiIso.homologyFunctorFactorsh_hom_app_quotient_obj ..
 
+unseal DerivedCategory.Q in
 @[reassoc]
 lemma homologyFunctorFactorsh_inv_app_quotient_obj (K : CochainComplex C ℤ) (n : ℤ) :
     (homologyFunctorFactorsh C n).inv.app ((HomotopyCategory.quotient _ _).obj K) =

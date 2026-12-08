@@ -42,6 +42,7 @@ by an exact functor `F : C₁ ⥤ C₂` between abelian categories. -/
 noncomputable def mapDerivedCategory : DerivedCategory C₁ ⥤ DerivedCategory C₂ :=
   F.mapHomologicalComplexUpToQuasiIso (ComplexShape.up ℤ)
 
+unseal DerivedCategory.Q in
 /-- The functor `F.mapDerivedCategory` is induced
 by `F.mapHomologicalComplex (ComplexShape.up ℤ)`. -/
 noncomputable def mapDerivedCategoryFactors :
@@ -69,6 +70,7 @@ noncomputable def mapDerivedCategoryFactorsh :
       F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh :=
   F.mapHomologicalComplexUpToQuasiIsoFactorsh _
 
+unseal DerivedCategory.Q in
 lemma mapDerivedCategoryFactorsh_hom_app (K : CochainComplex C₁ ℤ) :
     F.mapDerivedCategoryFactorsh.hom.app ((HomotopyCategory.quotient _ _).obj K) =
       F.mapDerivedCategory.map ((DerivedCategory.quotientCompQhIso C₁).hom.app K) ≫
