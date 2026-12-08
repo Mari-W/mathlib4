@@ -87,6 +87,8 @@ namespace Finset
 
 variable [Fintype α] {s : Finset α}
 
+abstract_block
+
 /-- `univ` is the universal finite set of type `Finset α` implied from
   the assumption `Fintype α`. -/
 def univ : Finset α :=
@@ -95,6 +97,12 @@ def univ : Finset α :=
 @[simp, grind ←]
 theorem mem_univ (x : α) : x ∈ (univ : Finset α) :=
   Fintype.complete x
+
+/-- `univ` of a `Fintype` given by its constructor computes to its elements. -/
+@[global_rewrite] theorem univ_mk (e : Finset α) (c : ∀ x, x ∈ e) :
+    @univ α ⟨e, c⟩ = e := rfl
+
+end
 
 theorem mem_univ_val : ∀ x, x ∈ (univ : Finset α).val := by simp
 
