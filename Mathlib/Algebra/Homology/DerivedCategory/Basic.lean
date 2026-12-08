@@ -92,7 +92,7 @@ namespace DerivedCategory
 variable {C}
 
 /-- The localization functor `CochainComplex C ℤ ⥤ DerivedCategory C`. -/
-def Q : CochainComplex C ℤ ⥤ DerivedCategory C := HomologicalComplexUpToQuasiIso.Q
+irreducible_def Q : CochainComplex C ℤ ⥤ DerivedCategory C := HomologicalComplexUpToQuasiIso.Q
 
 instance : (Q (C := C)).IsLocalization
     (HomologicalComplex.quasiIso C (ComplexShape.up ℤ)) := by
