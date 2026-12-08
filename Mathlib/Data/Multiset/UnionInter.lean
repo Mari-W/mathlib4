@@ -8,6 +8,7 @@ module
 public import Mathlib.Data.List.Perm.Lattice
 public import Mathlib.Data.Multiset.Filter
 public import Mathlib.Order.MinMax
+import all Mathlib.Data.Multiset.AddSub
 
 /-!
 # Distributive lattice structure on multisets
