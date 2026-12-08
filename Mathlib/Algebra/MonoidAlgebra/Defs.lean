@@ -143,15 +143,19 @@ def coeffEquiv : R[M] ≃ (M →₀ R) where
 
 end
 
+unfolding_abstract coeffEquiv in
 @[to_additive] lemma «forall» {P : R[M] → Prop} : (∀ p, P p) ↔ ∀ q, P (ofCoeff q) :=
   coeffEquiv.forall_congr_left
 
+unfolding_abstract coeffEquiv in
 @[to_additive] lemma «exists» {P : R[M] → Prop} : (∃ p, P p) ↔ ∃ q, P (ofCoeff q) :=
   coeffEquiv.exists_congr_left
 
+unfolding_abstract coeffEquiv in
 @[to_additive]
 lemma coeff_injective : (coeff : R[M] → M →₀ R).Injective := coeffEquiv.injective
 
+unfolding_abstract coeffEquiv in
 @[to_additive]
 lemma ofCoeff_injective : (ofCoeff : (M →₀ R) → R[M]).Injective :=
   coeffEquiv.symm.injective
@@ -187,35 +191,46 @@ instance instAddCommMonoid : AddCommMonoid R[M] := fast_instance% coeffEquiv.add
 instance instIsCancelAdd [IsCancelAdd R] : IsCancelAdd R[M] :=
   coeffEquiv.isCancelAdd
 
+unfolding_abstract coeffEquiv in
 /-- `MonoidAlgebra.coeff` as an `AddEquiv`. -/
 @[to_additive (attr := simps! apply symm_apply)
 /-- `AddMonoidAlgebra.coeff` as an `AddEquiv`. -/]
 def coeffAddEquiv : R[M] ≃+ (M →₀ R) := coeffEquiv.addEquiv
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)] lemma coeff_zero : coeff (0 : R[M]) = 0 := rfl
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)] lemma ofCoeff_zero : (ofCoeff 0 : R[M]) = 0 := rfl
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)] lemma coeff_eq_zero : coeff x = 0 ↔ x = 0 := coeff_inj
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)] lemma ofCoeff_eq_zero {x : M →₀ R} : ofCoeff x = 0 ↔ x = 0 :=
   ofCoeff_inj
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma coeff_add (x y : R[M]) : coeff (x + y) = coeff x + coeff y := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma ofCoeff_add (x y : M →₀ R) : ofCoeff (x + y) = ofCoeff x + ofCoeff y := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma coeff_sum (s : Finset ι) (f : ι → R[M]) :
     coeff (∑ i ∈ s, f i) = ∑ i ∈ s, coeff (f i) := map_sum coeffAddEquiv ..
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma ofCoeff_sum (s : Finset ι) (f : ι → M →₀ R) :
     ofCoeff (∑ i ∈ s, f i) = ∑ i ∈ s, ofCoeff (f i) := map_sum coeffAddEquiv.symm ..
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma coeff_finsuppSum [AddCommMonoid N] (f : ι →₀ N) (g : ι → N → R[M]) :
     coeff (f.sum g) = f.sum (fun i n ↦ coeff (g i n)) := map_finsuppSum coeffAddEquiv ..
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma ofCoeff_finsuppSum [AddCommMonoid N] (f : ι →₀ N) (g : ι → N → M →₀ R) :
     ofCoeff (f.sum g) = f.sum (fun i n ↦ ofCoeff (g i n)) := map_finsuppSum coeffAddEquiv.symm ..
@@ -252,6 +267,7 @@ lemma single_left_injective (hr : r ≠ 0) : Function.Injective fun m : M ↦ si
 @[to_additive]
 lemma single_right_injective : (single m : R → R[M]).Injective := fun _ _ ↦ single_right_inj.1
 
+unfolding_abstract coeffEquiv in
 @[to_additive]
 lemma single_add_single_inj (hr₁ : r₁ ≠ 0) (hr₂ : r₂ ≠ 0) :
     single m₁ r₁ + single m₂ r₂ = single m₁' r₁ + single m₂' r₂ ↔
@@ -268,9 +284,11 @@ lemma coeff_erase (m : M) (x : R[M]) : (x.erase m).coeff = x.coeff.erase m := rf
 @[to_additive (attr := simp)]
 lemma ofCoeff_erase (m : M) (x : M →₀ R) : ofCoeff (x.erase m) = (ofCoeff x).erase m := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma erase_zero (m : M) : erase m (0 : R[M]) = 0 := by ext; simp
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma erase_single (m : M) (r : R) : erase m (single m r) = 0 := by ext; simp
 
@@ -302,6 +320,7 @@ Further results on scalar multiplication can be found in
 
 variable {A : Type*} [SMulZeroClass A R]
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := A) smulZeroClass]
 instance smulZeroClass : SMulZeroClass A R[M] :=
   fast_instance% coeffEquiv.smulZeroClass _ coeff_zero
@@ -318,17 +337,21 @@ example [Monoid A] (a : Units A) (x : R[M]) :
   with_reducible_and_instances rfl
 end
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp) (dont_translate := A) coeff_smul]
 lemma coeff_smul (a : A) (x : R[M]) : coeff (a • x) = a • coeff x := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp) (dont_translate := A) ofCoeff_smul]
 lemma ofCoeff_smul (a : A) (x : M →₀ R) : ofCoeff (a • x) = a • ofCoeff x := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := A) coeff_smul_apply]
 lemma coeff_smul_apply (a : A) (x : R[M]) (m : M) : coeff (a • x) m = a • coeff x m := rfl
 
 @[deprecated (since := "2026-06-18")] alias smul_apply := coeff_smul_apply
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp) (dont_translate := A) smul_single]
 lemma smul_single (a : A) (m : M) (r : R) : a • single m r = single m (a • r) := by ext; simp
 
@@ -347,26 +370,32 @@ instance isScalarTower [SMulZeroClass N R] [SMulZeroClass O R] [SMul N O] [IsSca
 instance smulCommClass [SMulZeroClass N R] [SMulZeroClass O R] [SMulCommClass N O R] :
     SMulCommClass N O R[M] := coeffEquiv.smulCommClass ..
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := N) isCentralScalar]
 instance isCentralScalar [SMulZeroClass N R] [SMulZeroClass Nᵐᵒᵖ R] [IsCentralScalar N R] :
     IsCentralScalar N R[M] := coeffEquiv.isCentralScalar _
 
 end SMul
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma single_zero (m : M) : (single m 0 : R[M]) = 0 := by simp [single]
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma single_add (m : M) (r₁ r₂ : R) : single m (r₁ + r₂) = single m r₁ + single m r₂ := by
   ext; simp
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := deprecated coeff_add +typeChanged (since := "2026-06-18"))]
 lemma coe_add (f g : R[M]) : ⇑(f + g).coeff = f.coeff + g.coeff := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma single_add_erase (m : M) (x : R[M]) : single m (x.coeff m) + x.erase m = x := by
   ext; simp [Finsupp.single_add_erase]
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
   lemma erase_add_single (m : M) (x : R[M]) : x.erase m + single m (x.coeff m) = x := by
   ext; simp [Finsupp.erase_add_single]
@@ -383,6 +412,7 @@ def singleAddHom (m : M) : R →+ R[M] where
   map_zero' := single_zero _
   map_add' := single_add _
 
+unfolding_abstract coeffEquiv in
 /-- If two additive homomorphisms from `R[M]` are equal on each `single r m`,
 then they are equal. -/
 @[to_additive AddMonoidAlgebra.addMonoidHom_ext
@@ -433,11 +463,13 @@ theorem coeff_single_apply {a a' : M} {b : R} [Decidable (a = a')] :
 set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-06-18")] protected alias single_apply := coeff_single_apply
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma single_eq_zero : single m r = 0 ↔ r = 0 := by simp [← coeff_inj]
 
 @[to_additive] lemma single_ne_zero : single m r ≠ 0 ↔ r ≠ 0 := single_eq_zero.not
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := elab_as_elim)]
 lemma induction {motive : R[M] → Prop} (x : R[M])
     (zero : motive 0)
@@ -446,6 +478,7 @@ lemma induction {motive : R[M] → Prop} (x : R[M])
   Finsupp.induction (motive := fun x ↦ motive <| ofCoeff x) x.coeff
     (by simpa using zero) (fun m r x ↦ single_add m r (ofCoeff x))
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := elab_as_elim)]
 lemma induction_linear {motive : R[M] → Prop} (x : R[M]) (zero : motive 0)
     (add : ∀ x y : R[M], motive x → motive y → motive (x + y))
@@ -505,6 +538,7 @@ lemma mul_def (x y : R[M]) :
     x * y = x.coeff.sum fun m₁ r₁ ↦ y.coeff.sum fun m₂ r₂ ↦ single (m₁ * m₂) (r₁ * r₂) := by
   with_unfolding_all rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 instance nonUnitalNonAssocSemiring : NonUnitalNonAssocSemiring R[M] where
   zero_mul := by simp [mul_def]
@@ -553,6 +587,7 @@ lemma single_mul_single (m₁ m₂ : M) (r₁ r₂ : R) :
 lemma single_commute_single (hm : Commute m₁ m₂) (hr : Commute r₁ r₂) :
     Commute (single m₁ r₁) (single m₂ r₂) := by simp [Commute, SemiconjBy, hm.eq, hr.eq]
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp) (dont_translate := R) single_commute]
 lemma single_commute (hm : ∀ m', Commute m m') (hr : ∀ r', Commute r r') (x : R[M]) :
     Commute (single m r) x := by
@@ -616,6 +651,7 @@ end Mul
 section Semigroup
 variable [Semigroup M]
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 instance nonUnitalSemiring : NonUnitalSemiring R[M] where
   mul_assoc := by simp [mul_def, sum_sum_index, mul_add, add_mul, mul_assoc]
@@ -625,6 +661,7 @@ end Semigroup
 section MulOneClass
 variable [MulOneClass M]
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 instance nonAssocSemiring : NonAssocSemiring R[M] where
   natCast n := single 1 n
@@ -633,15 +670,19 @@ instance nonAssocSemiring : NonAssocSemiring R[M] where
   one_mul := by simp [mul_def, one_def]
   mul_one := by simp [mul_def, one_def]
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 lemma natCast_def (n : ℕ) : (n : R[M]) = single 1 (n : R) := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 lemma ofNat_def (n : ℕ) [n.AtLeastTwo] : (ofNat(n) : R[M]) = single 1 ofNat(n) := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R) (attr := simp)]
 lemma coeff_natCast (n : ℕ) : (n : R[M]).coeff = .single 1 (n : R) := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R) (attr := simp)]
 lemma coeff_ofNat (n : ℕ) [n.AtLeastTwo] : (ofNat(n) : R[M]).coeff = .single 1 ofNat(n) := rfl
 
@@ -659,18 +700,22 @@ lemma coeff_single_one_mul (x : R[M]) (r : R) (m : M) :
 
 @[deprecated (since := "2026-06-18")] alias single_one_mul_apply := coeff_single_one_mul
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R) coeff_mul_natCast]
 lemma coeff_mul_natCast (x : R[M]) (n : ℕ) (m : M) :
     (x * n).coeff m = x.coeff m * n := coeff_mul_single_one ..
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R) coeff_natCast_mul]
 lemma coeff_natCast_mul (x : R[M]) (n : ℕ) (m : M) :
     (n * x).coeff m = n * x.coeff m := coeff_single_one_mul ..
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R) coeff_mul_ofNat]
 lemma coeff_mul_ofNat (x : R[M]) (n : ℕ) [n.AtLeastTwo] (m : M) :
     (x * ofNat(n)).coeff m = x.coeff m * ofNat(n) := coeff_mul_single_one ..
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R) coeff_ofNat_mul]
 lemma coeff_ofNat_mul (x : R[M]) (n : ℕ) [n.AtLeastTwo] (m : M) :
     (ofNat(n) * x).coeff m = ofNat(n) * x.coeff m := coeff_single_one_mul ..
@@ -698,6 +743,7 @@ def singleHom : R × M →* R[M] where
   map_one' := rfl
   map_mul' _a _b := by simp
 
+unfolding_abstract coeffEquiv in
 /-- `MonoidAlgebra.single 1` as a `RingHom` -/
 @[to_additive (attr := simps) (dont_translate := R)
 /-- `AddMonoidAlgebra.single 1` as a `RingHom` -/]
@@ -706,6 +752,7 @@ def singleOneRingHom : R →+* R[M] where
   map_one' := rfl
   map_mul' := by simp
 
+unfolding_abstract coeffEquiv in
 /-- If two ring homomorphisms from `R[M]` are equal on all `single m 1` and
 `single 1 r`, then they are equal. -/
 @[to_additive (dont_translate := R S)
@@ -720,6 +767,7 @@ lemma ringHom_ext [Semiring S] {f g : R[M] →+* S}
 /-- If two ring homomorphisms from `R[M]` are equal on all `single m 1`
 and `single 1 r`, then they are equal.
 
+unfolding_abstract coeffEquiv in
 See note [partially-applied ext lemmas]. -/
 @[ext high]
 lemma ringHom_ext' [Semiring S] {f g : R[M] →+* S}
@@ -733,14 +781,17 @@ end MulOneClass
 section Monoid
 variable [Monoid M] [Monoid N]
 
+unfolding_abstract coeffEquiv in
 @[to_additive]
 instance semiring : Semiring R[M] where
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp) (dont_translate := R) single_pow]
 lemma single_pow (m : M) (r : R) : ∀ n : ℕ, single m r ^ n = single (m ^ n) (r ^ n)
   | 0 => by simp [one_def]
   | n + 1 => by simp [pow_succ, single_pow _ _ n]
 
+unfolding_abstract coeffEquiv in
 lemma induction_on {motive : R[M] → Prop} (x : R[M])
     (of : ∀ m, motive (.of R M m)) (add : ∀ x y : R[M], motive x → motive y → motive (x + y))
     (smul : ∀ (r : R) (x), motive x → motive (r • x)) : motive x :=
@@ -749,6 +800,7 @@ lemma induction_on {motive : R[M] → Prop} (x : R[M])
     (fun x y hf hg ↦ add (ofCoeff x) (ofCoeff y) hf hg)
     fun m r ↦ by simpa using smul r (.of R M m) (of m)
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 instance isLocalHom_singleOneRingHom : IsLocalHom (singleOneRingHom (R := R) (M := M)) where
   map_nonunit := by
@@ -759,6 +811,7 @@ instance isLocalHom_singleOneRingHom : IsLocalHom (singleOneRingHom (R := R) (M 
     · simpa [coeff_mul_single_one] using congr(($hxa).coeff 1)
 
 variable (M) in
+unfolding_abstract coeffEquiv in
 /-- The trivial monoid algebra is the base ring. -/
 @[to_additive (dont_translate := R) (attr := simps! apply)
 /-- The trivial additive monoid algebra is the base ring. -/]
@@ -769,12 +822,14 @@ def uniqueRingEquiv [Subsingleton M] : R[M] ≃+* R where
     refine (coeff_mul ..).trans ?_
     simp [Finsupp.sum_unique, Unique.eq_default]
 
+unfolding_abstract coeffEquiv in
 set_option backward.isDefEq.respectTransparency.types false in
 variable (M) in
 @[to_additive (dont_translate := R) (attr := simp)]
 lemma uniqueRingEquiv_symm_apply [Subsingleton M] (r : R) :
     (uniqueRingEquiv M).symm r = single 1 r := by ext; simp [uniqueRingEquiv]
 
+unfolding_abstract coeffEquiv in
 -- We want this lemma to fire before `uniqueRingEquiv_symm_apply`.
 @[to_additive (dont_translate := R) (attr := simp↓ high)]
 lemma coeff_uniqueRingEquiv_symm [Subsingleton M] (r : R) (m : M) :
@@ -783,6 +838,7 @@ lemma coeff_uniqueRingEquiv_symm [Subsingleton M] (r : R) (m : M) :
 @[deprecated (since := "2026-06-18")]
 alias uniqueRingEquiv_symm_apply_apply := coeff_uniqueRingEquiv_symm
 
+unfolding_abstract coeffEquiv in
 /-- A product monoid algebra is a nested monoid algebra. -/
 @[to_additive (dont_translate := R)
 /-- An additive product monoid algebra is a nested additive monoid algebra. -/]
@@ -790,14 +846,17 @@ def curryAddEquiv : R[M × N] ≃+ R[N][M] :=
   coeffAddEquiv.trans <| .trans Finsupp.curryAddEquiv <| .trans
     (Finsupp.mapRange.addEquiv coeffAddEquiv.symm) coeffAddEquiv.symm
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma curryAddEquiv_single (m : M) (n : N) (r : R) :
     curryAddEquiv (single (m, n) r) = single m (single n r) := by simp [curryAddEquiv]
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma curryAddEquiv_symm_single (m : M) (n : N) (r : R) :
     curryAddEquiv.symm (single m <| single n r) = (single (m, n) r) := by simp [curryAddEquiv]
 
+unfolding_abstract coeffEquiv in
 /-- A product monoid algebra is a nested monoid algebra. -/
 @[to_additive (dont_translate := R)
 /-- An additive product monoid algebra is a nested additive monoid algebra. -/]
@@ -806,10 +865,12 @@ def curryRingEquiv : R[M × N] ≃+* R[N][M] where
   map_mul' := curryAddEquiv (M := M) (N := N).toAddMonoidHom.map_mul_iff.2 <| by
     ext ⟨m₁, n₁⟩ r₁ ⟨m₂, n₂⟩ r₂; simp
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R) (attr := simp)]
 lemma curryRingEquiv_single (m : M) (n : N) (r : R) :
     curryRingEquiv (single (m, n) r) = single m (single n r) := by simp [curryRingEquiv]
 
+unfolding_abstract coeffEquiv in
 set_option backward.isDefEq.respectTransparency.types false in
 @[to_additive (attr := simp)]
 lemma curryRingEquiv_symm_single (m : M) (n : N) (r : R) :
@@ -867,6 +928,7 @@ end Semiring
 section CommSemiring
 variable [CommSemiring R]
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 instance nonUnitalCommSemiring [CommSemigroup M] : NonUnitalCommSemiring R[M] where
   mul_comm f g := by simp [mul_def, Finsupp.sum, mul_comm, f.coeff.support.sum_comm]
@@ -879,9 +941,11 @@ lemma single_one_comm [MulOneClass M] (r : R) (f : R[M]) :
 section CommMonoid
 variable [CommMonoid M]
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 instance commSemiring : CommSemiring R[M] where
 
+unfolding_abstract coeffEquiv in
 open Finset in
 @[to_additive (dont_translate := R) (attr := simp) prod_single]
 lemma prod_single (s : Finset ι) (m : ι → M) (r : ι → R) :
@@ -889,6 +953,7 @@ lemma prod_single (s : Finset ι) (m : ι → M) (r : ι → R) :
   Finset.cons_induction_on s rfl fun i s hi ih ↦ by
     rw [prod_cons, ih, single_mul_single, prod_cons, prod_cons]
 
+unfolding_abstract coeffEquiv in
 open Finset in
 @[to_additive (dont_translate := R) (attr := simp) finsuppProd_single]
 lemma finsuppProd_single [AddCommMonoid N] (f : ι →₀ N) (m : ι → N → M) (r : ι → N → R) :
@@ -903,42 +968,54 @@ variable [Ring R]
 @[to_additive (dont_translate := R) addCommGroup]
 instance addCommGroup : AddCommGroup R[M] := fast_instance% coeffEquiv.addCommGroup
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma coeff_neg (x : R[M]) : coeff (-x) = -coeff x := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma ofCoeff_neg (x : M →₀ R) : ofCoeff (-x) = -ofCoeff x := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma coeff_sub (x y : R[M]) : coeff (x - y) = coeff x - coeff y := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp)]
 lemma ofCoeff_sub (x y : M →₀ R) : ofCoeff (x - y) = ofCoeff x - ofCoeff y := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp) (dont_translate := R)]
 lemma single_neg (m : M) (r : R) : single m (-r) = -single m r := by ext; simp
 
+unfolding_abstract coeffEquiv in
 @[to_additive (attr := simp) (dont_translate := R)]
 lemma single_sub (m : M) (r s : R) : single m (r - s) = single m r - single m s := by ext; simp
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 instance nonUnitalNonAssocRing [Mul M] : NonUnitalNonAssocRing R[M] where
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 instance nonUnitalRing [Semigroup M] : NonUnitalRing R[M] where
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 instance nonAssocRing [MulOneClass M] : NonAssocRing R[M] where
   intCast z := single 1 z
   intCast_ofNat n := by simp [natCast_def]
   intCast_negSucc n := by simp [natCast_def, one_def]
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 lemma intCast_def [MulOneClass M] (z : ℤ) : (z : R[M]) = single 1 (z : R) := rfl
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 instance ring [Monoid M] : Ring R[M] where
 
+unfolding_abstract coeffEquiv in
 @[deprecated coeff_neg +typeChanged (since := "2026-06-18")]
 lemma neg_apply (m : M) (x : R[M]) : (-x).coeff m = -x.coeff m := rfl
 
@@ -947,9 +1024,11 @@ end Ring
 section CommRing
 variable [CommRing R]
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 instance nonUnitalCommRing [CommSemigroup M] : NonUnitalCommRing R[M] where
 
+unfolding_abstract coeffEquiv in
 @[to_additive (dont_translate := R)]
 instance commRing [CommMonoid M] : CommRing R[M] where
 
@@ -971,6 +1050,7 @@ def ofMagma [Add M] : Multiplicative M →ₙ* R[M] where
   toFun a := single a.toAdd 1
   map_mul' := by simp [mul_def]
 
+unfolding_abstract coeffEquiv in
 /-- Embedding of a magma with zero into its magma algebra. -/
 def of [AddZeroClass M] : Multiplicative M →* R[M] where
   __ := ofMagma R M
@@ -1000,6 +1080,7 @@ lemma of'_commute [AddZeroClass M] {a : M} (h : ∀ a', AddCommute a a') (f : Ad
 
 /-- `Finsupp.single` as a `MonoidHom` from the product type into the additive monoid algebra.
 
+unfolding_abstract coeffEquiv in
 Note the order of the elements of the product are reversed compared to the arguments of
 `Finsupp.single`.
 -/
@@ -1009,7 +1090,9 @@ def singleHom [AddZeroClass M] : R × Multiplicative M →* R[M] where
   map_one' := rfl
   map_mul' _a _b := (single_mul_single ..).symm
 
+unfolding_abstract coeffEquiv in
 set_option backward.isDefEq.respectTransparency false in
+unfolding_abstract coeffEquiv in
 theorem induction_on [AddMonoid M] {motive : R[M] → Prop} (x : R[M])
     (of : ∀ m, motive (.of R M <| .ofAdd m))
     (add : ∀ x y : R[M], motive x → motive y → motive (x + y))
@@ -1022,6 +1105,7 @@ theorem induction_on [AddMonoid M] {motive : R[M] → Prop} (x : R[M])
 /-- If two ring homomorphisms from `R[M]` are equal on all `single m 1`
 and `single 0 r`, then they are equal.
 
+unfolding_abstract coeffEquiv in
 See note [partially-applied ext lemmas]. -/
 @[ext high]
 theorem ringHom_ext' [Semiring S] [AddMonoid M] {f g : R[M] →+* S}
