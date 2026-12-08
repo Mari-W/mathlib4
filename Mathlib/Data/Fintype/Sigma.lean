@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Finset.Sigma
 public import Mathlib.Data.Fintype.OfMap
+import all Mathlib.Data.Fintype.Defs
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

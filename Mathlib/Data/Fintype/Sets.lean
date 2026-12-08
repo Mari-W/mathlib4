@@ -8,6 +8,7 @@ module
 public import Mathlib.Data.Finset.BooleanAlgebra
 public import Mathlib.Data.Finset.SymmDiff
 public import Mathlib.Data.Fintype.OfMap
+import all Mathlib.Data.Fintype.Defs
 
 /-!
 # Subsets of finite types
