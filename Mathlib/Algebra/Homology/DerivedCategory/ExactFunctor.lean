@@ -42,6 +42,7 @@ by an exact functor `F : C₁ ⥤ C₂` between abelian categories. -/
 noncomputable def mapDerivedCategory : DerivedCategory C₁ ⥤ DerivedCategory C₂ :=
   F.mapHomologicalComplexUpToQuasiIso (ComplexShape.up ℤ)
 
+unfolding_abstract DerivedCategory.Q in
 /-- The functor `F.mapDerivedCategory` is induced
 by `F.mapHomologicalComplex (ComplexShape.up ℤ)`. -/
 noncomputable def mapDerivedCategoryFactors :
@@ -69,6 +70,7 @@ noncomputable def mapDerivedCategoryFactorsh :
       F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh :=
   F.mapHomologicalComplexUpToQuasiIsoFactorsh _
 
+unfolding_abstract DerivedCategory.Q in
 lemma mapDerivedCategoryFactorsh_hom_app (K : CochainComplex C₁ ℤ) :
     F.mapDerivedCategoryFactorsh.hom.app ((HomotopyCategory.quotient _ _).obj K) =
       F.mapDerivedCategory.map ((DerivedCategory.quotientCompQhIso C₁).hom.app K) ≫
@@ -135,6 +137,7 @@ instance (R : Type*) [Ring R] [CategoryTheory.Linear R C₁] [CategoryTheory.Lin
     (ComplexShape.up ℤ)) R ((F.mapHomotopyCategory (ComplexShape.up ℤ)).comp DerivedCategory.Qh)]
   infer_instance
 
+unfolding_abstract DerivedCategory.Q in
 @[reassoc (attr := simp)]
 lemma mapDerivedCategoryFactors_inv_app_mapDerivedCategorySingleFunctor_hom_app (X : C₁) :
     dsimp% F.mapDerivedCategoryFactors.inv.app ((HomologicalComplex.single C₁ (.up ℤ) 0).obj X) ≫
@@ -143,6 +146,7 @@ lemma mapDerivedCategoryFactors_inv_app_mapDerivedCategorySingleFunctor_hom_app 
   simp [Functor.mapDerivedCategorySingleFunctor, Functor.mapCochainComplexSingleFunctor,
     CochainComplex.singleFunctor, DerivedCategory.singleFunctorIsoCompQ]
 
+unfolding_abstract DerivedCategory.Q in
 @[reassoc (attr := simp)]
 lemma mapDerivedCategorySingleFunctor_inv_app_mapDerivedCategoryFactors_hom_app (X : C₁) :
     dsimp% (F.mapDerivedCategorySingleFunctor 0).inv.app X ≫
@@ -182,6 +186,7 @@ lemma mapDerivedCategoryIdIso_hom_app (X : CochainComplex C₁ ℤ) :
     DerivedCategory.Q.map ((mapHomologicalComplexIdIso C₁ (ComplexShape.up ℤ)).hom.app X) :=
   (liftNatTrans_app ..).trans (by simp [Lifting.iso])
 
+unfolding_abstract DerivedCategory.Q in
 lemma mapDerivedCategoryIdIso_hom_app_singleFunctor_obj (X : C₁) :
     (mapDerivedCategoryIdIso C₁).hom.app ((DerivedCategory.singleFunctor C₁ 0).obj X) =
     ((𝟭 C₁).mapDerivedCategorySingleFunctor 0).hom.app X:= by
@@ -243,6 +248,7 @@ lemma mapDerivedCategoryCompIso_hom_app_Q_obj (X : CochainComplex C₁ ℤ) :
   (liftNatTrans_app ..).trans (by simp [Lifting.iso])
 
 open HomologicalComplex in
+unfolding_abstract DerivedCategory.Q in
 @[reassoc]
 lemma mapDerivedCategoryCompIso_hom_app_comp_mapDerivedCategorySingleFunctor_hom_app
     (X : C₁) (n : ℤ) :
@@ -296,6 +302,7 @@ lemma mapDerivedCategory_app_Q_obj (τ : F ⟶ G) (X : CochainComplex C₁ ℤ) 
         G.mapDerivedCategoryFactors.inv.app X :=
   liftNatTrans_app ..
 
+unfolding_abstract DerivedCategory.Q in
 @[reassoc]
 lemma mapDerivedCategory_app_singleFunctor_obj (τ : F ⟶ G) (X : C₁) (n : ℤ) :
     τ.mapDerivedCategory.app ((DerivedCategory.singleFunctor C₁ n).obj X) =
