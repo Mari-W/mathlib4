@@ -130,6 +130,8 @@ variable [Semiring R] {x y : R[M]} {r r₁ r₂ : R} {m m' m₁ m₂ m₁' m₂'
 @[to_additive] lemma coeff_ofCoeff (x : M →₀ R) : (ofCoeff x).coeff = x := rfl
 @[to_additive] lemma ofCoeff_coeff (x : R[M]) : ofCoeff x.coeff = x := rfl
 
+abstract_block
+
 /-- `MonoidAlgebra.coeff` as an equiv. -/
 @[to_additive (attr := simps apply symm_apply)
 /-- `AddMonoidAlgebra.coeff` as an equiv. -/]
@@ -138,6 +140,8 @@ def coeffEquiv : R[M] ≃ (M →₀ R) where
   invFun := ofCoeff
   left_inv _ := rfl
   right_inv _ := rfl
+
+end
 
 @[to_additive] lemma «forall» {P : R[M] → Prop} : (∀ p, P p) ↔ ∀ q, P (ofCoeff q) :=
   coeffEquiv.forall_congr_left
