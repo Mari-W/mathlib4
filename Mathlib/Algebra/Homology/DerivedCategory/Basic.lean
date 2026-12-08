@@ -96,7 +96,8 @@ irreducible_def Q : CochainComplex C ℤ ⥤ DerivedCategory C := HomologicalCom
 
 instance : (Q (C := C)).IsLocalization
     (HomologicalComplex.quasiIso C (ComplexShape.up ℤ)) := by
-  dsimp only [Q, DerivedCategory]
+  rw [Q_def]
+  dsimp only [DerivedCategory]
   infer_instance
 
 instance {K L : CochainComplex C ℤ} (f : K ⟶ L) [QuasiIso f] :
@@ -111,7 +112,7 @@ def Qh : HomotopyCategory C (ComplexShape.up ℤ) ⥤ DerivedCategory C :=
 variable (C) in
 /-- The natural isomorphism `HomotopyCategory.quotient C (ComplexShape.up ℤ) ⋙ Qh ≅ Q`. -/
 def quotientCompQhIso : HomotopyCategory.quotient C (ComplexShape.up ℤ) ⋙ Qh ≅ Q :=
-  HomologicalComplexUpToQuasiIso.quotientCompQhIso C (ComplexShape.up ℤ)
+  HomologicalComplexUpToQuasiIso.quotientCompQhIso C (ComplexShape.up ℤ) ≪≫ eqToIso Q_def.symm
 
 #adaptation_note /-- Prior to nightly-2026-05-07, the LHS of these statements was guarded with
 `dsimp%`; it now reports `made no progress`, so we write the (already-reduced) form directly. -/
@@ -279,10 +280,12 @@ def singleFunctorIsoCompQh (n : ℤ) :
 
 lemma isIso_Q_map_iff_quasiIso {K L : CochainComplex C ℤ} (φ : K ⟶ L) :
     IsIso (Q.map φ) ↔ QuasiIso φ := by
+  rw [Q_def]
   apply HomologicalComplexUpToQuasiIso.isIso_Q_map_iff_mem_quasiIso
 
 lemma Q_map_eq_of_homotopy {K L : CochainComplex C ℤ} {f g : K ⟶ L} (h : Homotopy f g) :
-    DerivedCategory.Q.map f = DerivedCategory.Q.map g :=
-  HomologicalComplexUpToQuasiIso.Q_map_eq_of_homotopy h
+    DerivedCategory.Q.map f = DerivedCategory.Q.map g := by
+  rw [Q_def]
+  exact HomologicalComplexUpToQuasiIso.Q_map_eq_of_homotopy h
 
 end DerivedCategory
