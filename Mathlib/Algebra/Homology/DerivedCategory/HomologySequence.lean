@@ -6,6 +6,7 @@ Authors: Joël Riou
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
+import all Mathlib.Algebra.Homology.DerivedCategory.Basic
 
 /-!
 # The homology sequence
@@ -34,7 +35,7 @@ noncomputable def homologyFunctor (n : ℤ) : DerivedCategory C ⥤ C :=
 
 /-- The homology functor on the derived category is induced by the homology
 functor on the category of cochain complexes. -/
-noncomputable def homologyFunctorFactors (n : ℤ) : Q ⋙ homologyFunctor C n ≅
+@[no_expose] noncomputable def homologyFunctorFactors (n : ℤ) : Q ⋙ homologyFunctor C n ≅
     HomologicalComplex.homologyFunctor _ _ n :=
   HomologicalComplexUpToQuasiIso.homologyFunctorFactors C (ComplexShape.up ℤ) n
 

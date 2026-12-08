@@ -6,6 +6,7 @@ Authors: Joël Riou
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Linear
+import all Mathlib.Algebra.Homology.DerivedCategory.Basic
 
 /-!
 # An exact functor induces a functor on derived categories
@@ -44,7 +45,7 @@ noncomputable def mapDerivedCategory : DerivedCategory C₁ ⥤ DerivedCategory 
 
 /-- The functor `F.mapDerivedCategory` is induced
 by `F.mapHomologicalComplex (ComplexShape.up ℤ)`. -/
-noncomputable def mapDerivedCategoryFactors :
+@[no_expose] noncomputable def mapDerivedCategoryFactors :
     DerivedCategory.Q ⋙ F.mapDerivedCategory ≅
       F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q :=
   F.mapHomologicalComplexUpToQuasiIsoFactors _

@@ -110,7 +110,7 @@ def Qh : HomotopyCategory C (ComplexShape.up ℤ) ⥤ DerivedCategory C :=
 
 variable (C) in
 /-- The natural isomorphism `HomotopyCategory.quotient C (ComplexShape.up ℤ) ⋙ Qh ≅ Q`. -/
-def quotientCompQhIso : HomotopyCategory.quotient C (ComplexShape.up ℤ) ⋙ Qh ≅ Q :=
+@[no_expose] def quotientCompQhIso : HomotopyCategory.quotient C (ComplexShape.up ℤ) ⋙ Qh ≅ Q :=
   HomologicalComplexUpToQuasiIso.quotientCompQhIso C (ComplexShape.up ℤ)
 
 #adaptation_note /-- Prior to nightly-2026-05-07, the LHS of these statements was guarded with
