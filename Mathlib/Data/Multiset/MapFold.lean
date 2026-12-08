@@ -367,6 +367,7 @@ end
 section sub
 variable [DecidableEq α] {s t : Multiset α}
 
+unseal Multiset.sub in
 lemma sub_eq_fold_erase (s t : Multiset α) : s - t = foldl erase s t :=
   Quotient.inductionOn₂ s t fun l₁ l₂ => by
     change ofList (l₁.diff l₂) = foldl erase l₁ l₂
