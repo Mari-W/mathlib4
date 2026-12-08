@@ -280,23 +280,28 @@ variable [DecidableEq α] {s t u : Multiset α} {a : α}
 
 instance : Sub (Multiset α) := ⟨.sub⟩
 
+unseal Multiset.sub in
 @[simp]
 lemma coe_sub (s t : List α) : (s - t : Multiset α) = s.diff t :=
   rfl
 
+unseal Multiset.sub in
 /-- This is a special case of `tsub_zero`, which should be used instead of this.
 This is needed to prove `OrderedSub (Multiset α)`. -/
 @[simp high]
 protected lemma sub_zero (s : Multiset α) : s - 0 = s :=
   Quot.inductionOn s fun _l => rfl
 
+unseal Multiset.sub in
 @[simp]
 lemma sub_cons (a : α) (s t : Multiset α) : s - a ::ₘ t = s.erase a - t :=
   Quotient.inductionOn₂ s t fun _l₁ _l₂ => congr_arg _ <| diff_cons _ _ _
 
+unseal Multiset.sub in
 protected lemma zero_sub (t : Multiset α) : 0 - t = 0 :=
   Multiset.induction_on t rfl fun a s ih => by simp [ih]
 
+unseal Multiset.sub in
 @[simp]
 lemma countP_sub {s t : Multiset α} :
     t ≤ s → ∀ (p : α → Prop) [DecidablePred p], countP p (s - t) = countP p s - countP p t :=
