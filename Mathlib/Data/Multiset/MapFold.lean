@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Multiset.Replicate
 public import Mathlib.Data.Set.List
+import all Mathlib.Data.Multiset.AddSub
 
 /-!
 # Mapping and folding multisets
