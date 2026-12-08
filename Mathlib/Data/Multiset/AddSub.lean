@@ -271,6 +271,7 @@ end Erase
 
 section sub
 variable [DecidableEq α] {s t u : Multiset α} {a : α}
+abstract_block
 
 /-- `s - t` is the multiset such that `count a (s - t) = count a s - count a t` for all `a`.
 (note that it is truncated subtraction, so `count a (s - t) = 0` if `count a s ≤ count a t`). -/
@@ -305,6 +306,8 @@ lemma countP_sub {s t : Multiset α} :
 @[simp]
 lemma count_sub (a : α) (s t : Multiset α) : count a (s - t) = count a s - count a t :=
   Quotient.inductionOn₂ s t <| by simp [List.count_diff]
+
+end
 
 /-- This is a special case of `tsub_le_iff_right`, which should be used instead of this.
 This is needed to prove `OrderedSub (Multiset α)`. -/
