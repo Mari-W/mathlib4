@@ -274,7 +274,7 @@ variable [DecidableEq α] {s t u : Multiset α} {a : α}
 
 /-- `s - t` is the multiset such that `count a (s - t) = count a s - count a t` for all `a`.
 (note that it is truncated subtraction, so `count a (s - t) = 0` if `count a s ≤ count a t`). -/
-protected def sub (s t : Multiset α) : Multiset α :=
+@[irreducible] protected def sub (s t : Multiset α) : Multiset α :=
   (Quotient.liftOn₂ s t fun l₁ l₂ => (l₁.diff l₂ : Multiset α)) fun _v₁ _v₂ _w₁ _w₂ p₁ p₂ =>
     Quot.sound <| p₁.diff p₂
 
