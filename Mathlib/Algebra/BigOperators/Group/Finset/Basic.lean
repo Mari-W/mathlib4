@@ -1038,6 +1038,7 @@ lemma prod_of_injective (e : ι → κ) (he : Injective e) (f : ι → M) (g : �
     (h' : ∀ i ∉ Set.range e, g i = 1) (h : ∀ i, f i = g (e i)) : ∏ i, f i = ∏ j, g j :=
   prod_of_injOn e he.injOn (by simp) (by simpa using h') (fun i _ ↦ h i)
 
+unfolding_abstract Finset.univ in
 @[to_additive]
 lemma prod_fiberwise [DecidableEq κ] (g : ι → κ) (f : ι → M) :
     ∏ j, ∏ i : {i // g i = j}, f i = ∏ i, f i := by
@@ -1045,6 +1046,7 @@ lemma prod_fiberwise [DecidableEq κ] (g : ι → κ) (f : ι → M) :
   congr with j
   exact (prod_subtype _ (by simp) _).symm
 
+unfolding_abstract Finset.univ in
 @[to_additive]
 lemma prod_fiberwise' [DecidableEq κ] (g : ι → κ) (f : κ → M) :
     ∏ j, ∏ _i : {i // g i = j}, f j = ∏ i, f (g i) := by
