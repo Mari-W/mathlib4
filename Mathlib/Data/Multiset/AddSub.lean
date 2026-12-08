@@ -282,7 +282,7 @@ instance : Sub (Multiset α) := ⟨.sub⟩
 
 @[simp]
 lemma coe_sub (s t : List α) : (s - t : Multiset α) = s.diff t :=
-  rfl
+  Quot.sound (.refl _)
 
 /-- This is a special case of `tsub_zero`, which should be used instead of this.
 This is needed to prove `OrderedSub (Multiset α)`. -/
