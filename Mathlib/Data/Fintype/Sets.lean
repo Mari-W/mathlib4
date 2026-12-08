@@ -229,7 +229,7 @@ instance Finset.fintypeCoeSort {α : Type u} (s : Finset α) : Fintype s :=
 
 @[simp]
 theorem Finset.univ_eq_attach {α : Type u} (s : Finset α) : (univ : Finset s) = s.attach :=
-  rfl
+  id rfl
 
 end Finset
 
@@ -250,7 +250,7 @@ instance FinsetCoe.fintype (s : Finset α) : Fintype (↑s : Set α) :=
   Finset.Subtype.fintype s
 
 theorem Finset.attach_eq_univ {s : Finset α} : s.attach = Finset.univ :=
-  rfl
+  id rfl
 
 instance Prop.fintype : Fintype Prop :=
   ⟨⟨{True, False}, by simp⟩, by simpa using em⟩
