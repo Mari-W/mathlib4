@@ -93,8 +93,8 @@ irreducible_def univ : Finset α :=
   @Fintype.elems α _
 
 @[simp, grind ←]
-theorem mem_univ (x : α) : x ∈ (univ : Finset α) :=
-  Fintype.complete x
+theorem mem_univ (x : α) : x ∈ (univ : Finset α) := by
+  rw [univ_def]; exact Fintype.complete x
 
 theorem mem_univ_val : ∀ x, x ∈ (univ : Finset α).val := by simp
 
