@@ -91,6 +91,8 @@ namespace DerivedCategory
 
 variable {C}
 
+abstract_block
+
 /-- The localization functor `CochainComplex C ℤ ⥤ DerivedCategory C`. -/
 def Q : CochainComplex C ℤ ⥤ DerivedCategory C := HomologicalComplexUpToQuasiIso.Q
 
@@ -98,6 +100,8 @@ instance : (Q (C := C)).IsLocalization
     (HomologicalComplex.quasiIso C (ComplexShape.up ℤ)) := by
   dsimp only [Q, DerivedCategory]
   infer_instance
+
+end
 
 instance {K L : CochainComplex C ℤ} (f : K ⟶ L) [QuasiIso f] :
     IsIso (Q.map f) :=
