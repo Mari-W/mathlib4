@@ -124,6 +124,7 @@ structure CompositionAsSet (n : ℕ) where
   getLast_mem : Fin.last n ∈ boundaries
   deriving DecidableEq
 
+unfolding_abstract Finset.univ in
 instance {n : ℕ} : Inhabited (CompositionAsSet n) :=
   ⟨⟨Finset.univ, Finset.mem_univ _, Finset.mem_univ _⟩⟩
 
@@ -282,6 +283,7 @@ def toCompositionAsSet : CompositionAsSet n where
     simp only [boundaries, Finset.mem_univ, Finset.mem_map]
     exact ⟨Fin.last c.length, And.intro True.intro c.boundary_last⟩
 
+unfolding_abstract Finset.univ in
 /-- The canonical increasing bijection between `Fin (c.length + 1)` and `c.boundaries` is
 exactly `c.boundary`. -/
 theorem orderEmbOfFin_boundaries :
@@ -500,6 +502,7 @@ theorem ne_ones_iff {c : Composition n} : c ≠ ones n ↔ ∃ i ∈ c.blocks, 1
   have : ∀ j ∈ c.blocks, j = 1 ↔ j ≤ 1 := fun j hj => by simp [le_antisymm_iff, c.one_le_blocks hj]
   simp +contextual [this]
 
+unfolding_abstract Finset.univ in
 theorem eq_ones_iff_length {c : Composition n} : c = ones n ↔ c.length = n := by
   constructor
   · rintro rfl
@@ -562,6 +565,7 @@ theorem eq_single_iff_length {n : ℕ} (h : 0 < n) {c : Composition n} :
     simpa [single_blocks] using B
 
 set_option backward.isDefEq.respectTransparency false in
+unfolding_abstract Finset.univ in
 theorem ne_single_iff {n : ℕ} (hn : 0 < n) {c : Composition n} :
     c ≠ single n hn ↔ ∀ i, c.blocksFun i < n := by
   contrapose!

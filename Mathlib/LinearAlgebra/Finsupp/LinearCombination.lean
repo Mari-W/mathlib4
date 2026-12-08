@@ -478,6 +478,7 @@ lemma Submodule.mem_span_iff_of_fintype {s : Set M} [Fintype s] {x : M} :
   conv_lhs => rw [← Subtype.range_val (s := s)]
   exact mem_span_range_iff_exists_fun _
 
+unfolding_abstract Finset.univ in
 /-- A variant of `Submodule.mem_span_finset` using `s` as the index type. -/
 lemma Submodule.mem_span_finset' {s : Finset M} {x : M} :
     x ∈ span R s ↔ ∃ f : s → R, ∑ a : s, f a • a.1 = x :=

@@ -218,6 +218,7 @@ def odds (n : ℕ) : Finset n.Partition := restricted n (¬ Even ·)
 def distincts (n : ℕ) : Finset n.Partition :=
   Finset.univ.filter fun c => c.parts.Nodup
 
+unfolding_abstract Finset.univ in
 theorem countRestricted_two (n : ℕ) : countRestricted n 2 = distincts n := by
   congrm Finset.univ.filter fun x ↦ ?_
   rw [Multiset.nodup_iff_count_le_one]

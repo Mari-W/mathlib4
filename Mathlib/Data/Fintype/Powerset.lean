@@ -53,6 +53,7 @@ theorem Fintype.card_finset_len [Fintype α] (k : ℕ) :
     Fintype.card { s : Finset α // #s = k } = Nat.choose (Fintype.card α) k := by
   simp [Fintype.subtype_card, Finset.card_univ]
 
+unfolding_abstract Finset.univ in
 instance Set.fintype [Fintype α] : Fintype (Set α) :=
   ⟨(@Finset.univ (Finset α) _).map coeEmb.toEmbedding, fun s => by
     classical
@@ -64,6 +65,7 @@ instance Set.instFinite [Finite α] : Finite (Set α) := by
   cases nonempty_fintype α
   infer_instance
 
+unfolding_abstract Finset.univ in
 @[simp]
 theorem Fintype.card_set [Fintype α] : Fintype.card (Set α) = 2 ^ Fintype.card α :=
   (Finset.card_map _).trans (Finset.card_powerset _)

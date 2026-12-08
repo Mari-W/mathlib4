@@ -155,6 +155,7 @@ theorem prod_congr' {a b : ℕ} (f : Fin b → M) (h : a = b) :
   subst h
   congr
 
+unfolding_abstract Finset.univ in
 @[to_additive]
 theorem prod_univ_add {a b : ℕ} (f : Fin (a + b) → M) :
     (∏ i : Fin (a + b), f i) = (∏ i : Fin a, f (castAdd b i)) * ∏ i : Fin b, f (natAdd a i) := by

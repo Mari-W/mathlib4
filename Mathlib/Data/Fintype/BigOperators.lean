@@ -203,6 +203,7 @@ theorem Fintype.card_fun [DecidableEq α] [Fintype α] [Fintype β] :
     Fintype.card (α → β) = Fintype.card β ^ Fintype.card α := by
   simp
 
+unfolding_abstract Finset.univ in
 @[simp]
 theorem card_vector [Fintype α] (n : ℕ) :
     Fintype.card (List.Vector α n) = Fintype.card α ^ n := by
@@ -224,6 +225,7 @@ lemma Finset.card_filter_length_eq_le [Fintype α] {T : Finset (List α)} {s : �
     _ = Fintype.card α ^ s := by
           simp [card_image_of_injective univ List.ofFn_injective]
 
+unfolding_abstract Finset.univ in
 /-- It is equivalent to compute the product of a function over `Fin n` or `Finset.range n`. -/
 @[to_additive /-- It is equivalent to sum a function over `fin n` or `finset.range n`. -/]
 theorem Fin.prod_univ_eq_prod_range [CommMonoid α] (f : ℕ → α) (n : ℕ) :
@@ -246,6 +248,7 @@ theorem Finset.prod_toFinset_eq_subtype {M : Type*} [CommMonoid M] [Fintype α] 
   rw [← Finset.prod_subtype]
   simp_rw [Set.mem_toFinset]; intro; rfl
 
+unfolding_abstract Finset.univ in
 nonrec theorem Fintype.prod_dite [Fintype α] {p : α → Prop} [DecidablePred p] [CommMonoid β]
     (f : ∀ a, p a → β) (g : ∀ a, ¬p a → β) :
     (∏ a, dite (p a) (f a) (g a)) =
