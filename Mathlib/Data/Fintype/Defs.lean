@@ -98,6 +98,7 @@ def univ : Finset α :=
 theorem mem_univ (x : α) : x ∈ (univ : Finset α) :=
   Fintype.complete x
 
+omit [Fintype α] in
 /-- `univ` of a `Fintype` given by its constructor computes to its elements. -/
 @[global_rewrite] theorem univ_mk (e : Finset α) (c : ∀ x, x ∈ e) :
     @univ α ⟨e, c⟩ = e := rfl
